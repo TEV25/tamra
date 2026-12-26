@@ -2,42 +2,89 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>خيمة وتمرة - تجهيزات المناسبات</title>
+    <meta name="description" content="تجهيزات المناسبات من خيمة وتمرة — تأجير كراسي VIP وملكية، طاولات، مباشرين ومباشرات، إضاءة، ستيج، وسماعات للمناسبات والعزاء.">
     <link rel="preload" as="image" href="images/logo.webp">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="fog-layer"></div>
-    <a href="https://wa.me/966539836477" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/966539836477" class="whatsapp-float" target="_blank" rel="noopener" aria-label="تواصل عبر الواتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="التنقل الرئيسي">
         <div class="nav-container">
-            <div class="logo" onclick="location.href='index.html'">
-                <img src="images/logo.webp" class="logo-img" loading="lazy" decoding="async">
+            <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="فتح القائمة">
+                <i class="fas fa-bars"></i>
+                <span>القائمة</span>
+            </button>
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.webp" alt="شعار خيمة وتمرة" class="logo-img" decoding="async">
                 <span class="logo-text">خيمة وتمرة</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="sakhanat.html">السخانات</a>
+                <a href="sohon.html">الصحون</a>
+                <a href="packages.html">الباقات</a>
+                <a href="events.html" class="active">تجهيزات المناسبات</a>
+                <a href="beverages.html">القهوة والضيافة</a>
             </div>
-            <div class="dropdown">
-                <button class="dropbtn">☰ القائمة</button>
-                <div class="dropdown-content">
-                    <a href="index.html">🏠 الرئيسية</a>
-                    <a href="sakhanat.html"><img src="images/sakhanat-icon.webp" class="dropdown-icon" loading="lazy" decoding="async" onerror="this.style.display='none'"> السخانات</a>
-                    <a href="sohon.html"><img src="images/sohon-icon.webp" class="dropdown-icon" loading="lazy" decoding="async" onerror="this.style.display='none'"> الصحون</a>
-                    <a href="packages.html"><img src="images/packages-icon.webp" class="dropdown-icon" loading="lazy" decoding="async" onerror="this.style.display='none'"> الباقات</a>
-                    <a href="events.html" class="active"><img src="images/events-icon.webp" class="dropdown-icon" loading="lazy" decoding="async" onerror="this.style.display='none'"> تجهيزات المناسبات</a>
-                    <a href="beverages.html"><img src="images/beverages-icon.webp" class="dropdown-icon" loading="lazy" decoding="async" onerror="this.style.display='none'"> القهوة والضيافة</a>
-                </div>
-            </div>
+
             <div class="nav-actions">
-                <div class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-circle-half-stroke"></i></div>
-                <div class="nav-cart" onclick="toggleCart()">🛒 <span id="cartCountNav">0</span></div>
+                <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button type="button" class="nav-cart" onclick="toggleCart()" aria-label="سلة المشتريات">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCountNav">0</span>
+                </button>
             </div>
         </div>
     </nav>
 
-    <div class="page-banner events-banner">
+    <div class="quick-nav-strip" aria-label="الأقسام">
+        <div class="quick-nav-inner">
+            <a href="index.html" class="quick-pill"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="sakhanat.html" class="quick-pill"><img src="images/sakhanat-icon.webp" alt=""> السخانات</a>
+            <a href="sohon.html" class="quick-pill"><img src="images/sohon-icon.webp" alt=""> الصحون</a>
+            <a href="packages.html" class="quick-pill"><img src="images/packages-icon.webp" alt=""> الباقات</a>
+            <a href="events.html" class="quick-pill active"><img src="images/events-icon.webp" alt=""> المناسبات</a>
+            <a href="beverages.html" class="quick-pill"><img src="images/beverages-icon.webp" alt=""> القهوة والضيافة</a>
+        </div>
+    </div>
+
+    <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" onclick="closeMobileMenu()"></div>
+    <aside id="mobileDrawer" class="mobile-drawer" aria-label="القائمة الجانبية">
+        <div class="drawer-header">
+            <div class="drawer-brand">
+                <img src="images/logo.webp" alt="خيمة وتمرة">
+                <span>خيمة وتمرة</span>
+            </div>
+            <button type="button" class="drawer-close" onclick="closeMobileMenu()" aria-label="إغلاق القائمة"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-nav">
+            <a href="index.html"><span class="drawer-home-icon"><i class="fas fa-home"></i></span> الرئيسية</a>
+            <a href="sakhanat.html"><img src="images/sakhanat-icon.webp" alt="" class="drawer-icon" onerror="this.style.display='none'"> السخانات</a>
+            <a href="sohon.html"><img src="images/sohon-icon.webp" alt="" class="drawer-icon" onerror="this.style.display='none'"> الصحون</a>
+            <a href="packages.html"><img src="images/packages-icon.webp" alt="" class="drawer-icon" onerror="this.style.display='none'"> الباقات</a>
+            <a href="events.html" class="active"><img src="images/events-icon.webp" alt="" class="drawer-icon" onerror="this.style.display='none'"> تجهيزات المناسبات</a>
+            <a href="beverages.html"><img src="images/beverages-icon.webp" alt="" class="drawer-icon" onerror="this.style.display='none'"> القهوة والضيافة</a>
+        </div>
+        <div class="drawer-footer">
+            <a href="https://wa.me/966539836477" class="drawer-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> واتساب</a>
+            <a href="https://www.tiktok.com/@rayan1xc" class="drawer-tt" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> تيك توك</a>
+        </div>
+    </aside>
+
+    <header class="page-banner events-banner">
         <div class="banner-bg-slider">
             <div class="banner-bg-slide active" style="background-image: url('images/مباشرين ومباشرات (3).webp');"></div>
             <div class="banner-bg-slide" style="background-image: url('images/كراسي vip (1).webp');"></div>
@@ -54,74 +101,103 @@
         </div>
         <div class="banner-overlay"></div>
         <div class="banner-content">
-            <div class="light-orb one"></div>
-            <div class="light-orb two"></div>
-            <div class="particles">
-                <span style="left:10%; animation-duration:12s;"></span>
-                <span style="left:30%; animation-duration:18s;"></span>
-                <span style="left:50%; animation-duration:15s;"></span>
-                <span style="left:70%; animation-duration:20s;"></span>
-                <span style="left:90%; animation-duration:14s;"></span>
+            <div class="banner-icon-wrap">
+                <img src="images/events-icon.webp" alt="تجهيزات المناسبات" class="banner-icon" decoding="async" onerror="this.style.display='none'">
             </div>
-            <img src="images/events-icon.webp" class="banner-icon" loading="lazy" decoding="async" onerror="this.style.display='none'">
             <h1>تجهيزات المناسبات</h1>
+            <div class="ornament-divider" aria-hidden="true"><span class="ornament-diamond"></span></div>
             <p>أفضل الخدمات لتأجير الكراسي والطاولات وتجهيز المناسبات والعزاء</p>
         </div>
-    </div>
-
-    <div id="productsGrid" class="products-grid"></div>
-
-    <div class="missing-request-section reveal">
-        <div class="missing-request-content">
-            <div class="missing-icon">✨</div>
-            <h3>ما حصلت طلبك؟</h3>
-            <p>
-            عندنا خدمات وأصناف أكثر غير المعروضة بالموقع،
-            راسلنا على الواتساب واستفسر عن طلبك ✨
-            </p>
-            <button class="btn-inquiry gold-shine" onclick="sendInquiry()">
-                <i class="fab fa-whatsapp"></i>
-                استفسر عبر الواتساب
-            </button>
-            <span class="missing-note">
-            نوفر خدمات وتجهيزات متنوعة للمناسبات والضيافة
-            </span>
+        <div class="wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+                <path class="wave-back" d="M0,34 C280,74 560,4 880,38 C1140,66 1320,24 1440,34 L1440,70 L0,70 Z"></path>
+                <path class="wave-front" d="M0,48 C340,12 680,72 1060,34 C1240,16 1360,36 1440,44 L1440,70 L0,70 Z"></path>
+            </svg>
         </div>
-    </div>
+    </header>
 
-    <div class="contact-section">
-        <div class="contact-card reveal"><i class="fab fa-whatsapp"></i><h3>احجز الآن</h3><p>للحجز والاستفسار عن التجهيزات</p><a href="https://wa.me/966539836477" class="btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> 0539836477</a></div>
-        <div class="contact-card reveal"><i class="fab fa-tiktok"></i><h3>تابعنا</h3><p>شاهد أحدث العروض والتجهيزات</p><a href="https://www.tiktok.com/@rayan1xc" class="btn-tiktok" target="_blank"><i class="fab fa-tiktok"></i> @rayan1xc</a></div>
+    <main>
+        <section id="menuControls" class="menu-controls" aria-label="تصفية والبحث في التجهيزات"></section>
+        <section id="productsGrid" class="products-grid" aria-label="قائمة تجهيزات المناسبات"></section>
+
+        <section class="missing-request-section reveal">
+            <div class="missing-request-content">
+                <div class="missing-icon">✨</div>
+                <h3>ما حصلت طلبك؟</h3>
+                <p>عندنا خدمات وأصناف أكثر غير المعروضة بالموقع، راسلنا على الواتساب واستفسر عن طلبك ✨</p>
+                <button type="button" class="btn-inquiry gold-shine" onclick="sendInquiry()">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>استفسر عبر الواتساب</span>
+                </button>
+                <span class="missing-note">نوفر خدمات وتجهيزات متنوعة للمناسبات والضيافة</span>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="contact-grid">
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+                    <h3>احجز الآن</h3>
+                    <p>للحجز والاستفسار عن التجهيزات</p>
+                    <a href="https://wa.me/966539836477" class="btn-whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> 0539836477</a>
+                </div>
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon"><i class="fab fa-tiktok"></i></div>
+                    <h3>تابعنا</h3>
+                    <p>شاهد أحدث العروض والتجهيزات</p>
+                    <a href="https://www.tiktok.com/@rayan1xc" class="btn-tiktok" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> @rayan1xc</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+            <path d="M0,24 C360,64 720,0 1080,32 C1260,48 1380,30 1440,22 L1440,54 L0,54 Z"></path>
+        </svg>
     </div>
 
     <footer class="footer">
         <div class="footer-content">
             <img src="images/logo.webp" alt="خيمة وتمرة" class="footer-logo" loading="lazy" decoding="async">
             <h3>خيمة وتمرة</h3>
-            <p>نقدم خدمات الضيافة للأفراح والمناسبات والعزاء،
-            مع توفير الأكلات الشعبية، القهوة العربية،
-            القهوجيين والصبابين، والخيام والجلسات التراثية
-            بلمسة أصيلة تليق بضيوفكم ✨</p>
-            <div class="footer-social"><a href="https://wa.me/966539836477" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="https://www.tiktok.com/@rayan1xc" target="_blank"><i class="fab fa-tiktok"></i></a></div>
-            <div class="footer-links"><a href="https://wa.me/966539836477" target="_blank">📞 0539836477</a><a href="https://www.tiktok.com/@rayan1xc" target="_blank">📱 @rayan1xc</a></div>
+            <p>نقدم خدمات الضيافة للأفراح والمناسبات والعزاء، مع توفير الأكلات الشعبية، القهوة العربية، القهوجيين والصبابين، والخيام والجلسات التراثية بلمسة أصيلة تليق بضيوفكم ✨</p>
+            <div class="footer-social">
+                <a href="https://wa.me/966539836477" target="_blank" rel="noopener" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.tiktok.com/@rayan1xc" target="_blank" rel="noopener" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="https://wa.me/966539836477" target="_blank" rel="noopener"><i class="fas fa-phone-alt"></i> 0539836477</a>
+                <a href="https://www.tiktok.com/@rayan1xc" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> @rayan1xc</a>
+            </div>
             <p class="copyright">2025 © خيمة وتمرة</p>
         </div>
     </footer>
 
-    <div id="detailsModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal()">&times;</span><div id="modalDetails"></div></div></div>
-    <div id="cartSidebar" class="cart-sidebar"><div class="cart-header"><h3>🛒 سلة مشترياتي</h3><span class="close-cart" onclick="toggleCart()">✖</span></div><div id="cartItemsList" class="cart-items"></div><div id="cartTotal" class="cart-total"></div><button onclick="sendOrder()" class="btn-checkout">📲 تأكيد الطلب</button></div>
+    <div id="detailsModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button type="button" class="close-modal" onclick="closeModal()" aria-label="إغلاق">&times;</button>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <aside id="cartSidebar" class="cart-sidebar" aria-label="سلة المشتريات">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> سلة مشترياتي</h3>
+            <button type="button" class="close-cart" onclick="toggleCart()" aria-label="إغلاق السلة"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cartItemsList" class="cart-items"></div>
+        <div class="cart-footer">
+            <div id="cartTotal" class="cart-total"></div>
+            <button type="button" onclick="sendOrder()" class="btn-checkout"><i class="fab fa-whatsapp"></i> تأكيد الطلب عبر واتساب</button>
+            <button type="button" id="btnClearCart" onclick="clearCart()" class="btn-clear-cart" style="display:none"><i class="fas fa-trash-alt"></i> تفريغ السلة</button>
+        </div>
+    </aside>
     <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
 
     <script src="script.js"></script>
     <script>
         displayProductsByType('events');
-        let bannerIndex = 0;
-        const bannerSlides = document.querySelectorAll('.banner-bg-slide');
-        const totalBannerSlides = bannerSlides.length;
-        function showBannerSlide(i) { bannerSlides.forEach((s, idx) => s.classList.toggle('active', idx === i)); }
-        function nextBannerSlide() { bannerIndex = (bannerIndex + 1) % totalBannerSlides; showBannerSlide(bannerIndex); }
-        showBannerSlide(0);
-        setInterval(nextBannerSlide, 2500);
     </script>
 </body>
 </html>
